@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { protect, authorize } = require('../middleware/auth');
+const misc = require('../controllers/miscController');
+router.use(protect);
+router.get('/',               misc.getMyNotifications);
+router.put('/mark-all-read',  misc.markAllRead);
+router.put('/:id/read',       misc.markRead);
+router.post('/announce',      authorize('admin','librarian'), misc.sendAnnouncement);
+module.exports = router;

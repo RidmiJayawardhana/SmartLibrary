@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const { protect, authorize } = require('../middleware/auth');
+const misc = require('../controllers/miscController');
+router.use(protect, authorize('admin','librarian'));
+router.get('/dashboard',       misc.getDashboardStats);
+router.get('/most-borrowed',   misc.getMostBorrowedBooks);
+router.get('/monthly-borrows', misc.getMonthlyBorrowStats);
+router.get('/financial',       misc.getFinancialReport);
+router.get('/inventory',       misc.getInventoryReport);
+router.get('/active-members',  misc.getActiveMembers);
+router.get('/export/excel',    misc.exportExcel);
+module.exports = router;

@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { protect, authorize } = require('../middleware/auth');
+const ctrl = require('../controllers/libraryController');
+router.use(protect, authorize('admin'));
+router.get('/',       ctrl.getSuppliers);
+router.post('/',      ctrl.createSupplier);
+router.put('/:id',    ctrl.updateSupplier);
+router.delete('/:id', ctrl.deleteSupplier);
+module.exports = router;

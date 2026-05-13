@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const { protect, authorize } = require('../middleware/auth');
+const ctrl = require('../controllers/borrowController');
+router.use(protect);
+router.get('/',                 authorize('admin','librarian'), ctrl.getBorrows);
+router.get('/overdue',          authorize('admin','librarian'), ctrl.getOverdue);
+router.get('/member/:memberId', ctrl.getMemberBorrows);
+router.post('/',                authorize('admin','librarian'), ctrl.borrowBook);
+router.put('/:id/return',       authorize('admin','librarian'), ctrl.returnBook);
+router.put('/:id/renew',        ctrl.renewBook);
+module.exports = router;

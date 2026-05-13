@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { protect, authorize } = require('../middleware/auth');
+const misc = require('../controllers/miscController');
+router.use(protect);
+router.get('/',             authorize('admin','librarian'), misc.getFeedback);
+router.post('/',            authorize('member'), misc.createFeedback);
+router.put('/:id/respond',  authorize('admin','librarian'), misc.respondToFeedback);
+router.put('/:id/moderate', authorize('admin'), misc.moderateFeedback);
+module.exports = router;
